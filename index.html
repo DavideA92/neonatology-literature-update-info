@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Methods, selection rules, limitations and AI reliability information for the Neonatology Literature Update.">
-  <title>Neonatology Literature Update â€” Methods and limitations</title>
+  <title>Neonatology Literature Update — Methods and limitations</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -77,21 +77,21 @@
       <p class="eyebrow">Neonatology Literature Update</p>
       <h1>Methods, limitations and AI reliability</h1>
       <p class="lede">A concise description of how articles are retrieved, screened, summarized and selected for attention. This page is intended to make the process auditable without exposing private application data.</p>
-      <p class="meta"><strong>Last updated:</strong> 5 August 2026 Â· <strong>Maintainer:</strong> Davide Aben, neonatology fellow</p>
+      <p class="meta"><strong>Last updated:</strong> 5 August 2026 · <strong>Maintainer:</strong> Davide Aben, neonatology fellow</p>
       <div class="callout"><strong>Clinical-use warning:</strong> this is an AI-assisted literature screener, not a guideline, systematic review or substitute for reading the source article and applying clinical judgment.</div>
     </header>
 
     <section id="scope">
       <h2>Purpose and scope</h2>
       <p>The screener aims to find clinically relevant recent literature for clinicians working in Dutch neonatal intensive care units (NICUs). It deliberately prioritizes precision and manageable review volume over exhaustive systematic-review sensitivity.</p>
-      <p>Articles may be missed because of search wording, PubMed indexing, publication timing, missing abstracts or AI screening errors. Inclusion means â€œworth attentionâ€, not â€œpractice changingâ€ or â€œrecommended for implementationâ€.</p>
+      <p>Articles may be missed because of search wording, PubMed indexing, publication timing, missing abstracts or AI screening errors. Inclusion means “worth attention”, not “practice changing” or “recommended for implementation”.</p>
     </section>
 
     <section id="retrieval">
       <h2>Literature source and retrieval</h2>
       <ul>
         <li><strong>Database:</strong> PubMed, accessed through the National Center for Biotechnology Information (NCBI) E-utilities API. Embase, CINAHL, Scopus and the Cochrane Library are not searched separately.</li>
-        <li><strong>Window:</strong> the previous 90 days, using PubMedâ€™s record-creation date (<code>crdt</code>). The displayed publication date can therefore differ from the date on which a record first became retrievable.</li>
+        <li><strong>Window:</strong> the previous 90 days, using PubMed’s record-creation date (<code>crdt</code>). The displayed publication date can therefore differ from the date on which a record first became retrievable.</li>
         <li><strong>Query lanes:</strong> one high-precision neonatal/clinical-design query and one selective rescue query focused on a curated set of neonatal, paediatric and major general medical journals.</li>
         <li><strong>Core restrictions:</strong> human, English-language literature. Case reports, editorials, letters, comments and protocol papers are excluded at query level where PubMed metadata permits this.</li>
         <li><strong>Refresh:</strong> runs are started manually. Article metadata can be refreshed when the same PubMed record is encountered again.</li>
@@ -101,9 +101,9 @@
     <section id="screening">
       <h2>Three-stage AI screening</h2>
       <div class="flow">
-        <article><strong>Line 1 â€” metadata triage</strong>Uses title and bibliographic metadata to remove clearly irrelevant records while retaining plausible neonatal clinical research.</article>
-        <article><strong>Line 2 â€” abstract gate</strong>Uses title and abstract to decide whether the article is sufficiently relevant to neonatal clinical practice to enter the dashboard.</article>
-        <article><strong>Line 3 â€” structured enrichment</strong>For Line-2-positive records, extracts the study type, population, clinical takeaway, key results, topics, actionability, abstract-based evidence strength and an explanatory reason.</article>
+        <article><strong>Line 1 — metadata triage</strong>Uses title and bibliographic metadata to remove clearly irrelevant records while retaining plausible neonatal clinical research.</article>
+        <article><strong>Line 2 — abstract gate</strong>Uses title and abstract to decide whether the article is sufficiently relevant to neonatal clinical practice to enter the dashboard.</article>
+        <article><strong>Line 3 — structured enrichment</strong>For Line-2-positive records, extracts the study type, population, clinical takeaway, key results, topics, actionability, abstract-based evidence strength and an explanatory reason.</article>
       </div>
       <p class="compact">Dashboard inclusion requires a positive Line-2 decision and valid structured Line-3 output. Responses are schema-validated; incomplete or truncated mandatory prose is rejected and may be retried within configured call limits.</p>
     </section>
@@ -115,7 +115,7 @@
       <h3>Evidence strength (abstract)</h3>
       <p>An AI estimate derived from title and abstract, considering design and the apparent robustness of the reported evidence. It is explicitly <strong>not</strong> a formal GRADE assessment.</p>
       <h3>Journal class</h3>
-      <p>A deterministic A/B/â€“ mapping based on a curated journal list. It supports search rescue and ordering but does not measure the validity of an individual article.</p>
+      <p>A deterministic A/B/– mapping based on a curated journal list. It supports search rescue and ordering but does not measure the validity of an individual article.</p>
       <h3>Highlight</h3>
       <p>Assigned outside the AI prompt when actionability is HIGH and evidence strength is MODERATE or HIGH. Highlight is an attention filter, not a clinical recommendation.</p>
     </section>
@@ -140,11 +140,11 @@
     <section id="reliability">
       <h2>AI reliability and hallucinations</h2>
       <p>There is currently <strong>no application-specific audited error or miss rate</strong> for this screener. Contract tests show that data flow, validation and selection rules work as designed; they do not prove clinical correctness. A clinician-reviewed gold-standard sample would be required to measure sensitivity, specificity, factual error and clinically important omission rates.</p>
-      <p>Published model benchmarks cannot be converted into a single error percentage for this application. Results vary with model variant, task, source length, reasoning settings, browsing/tool access and the definition used for â€œhallucinationâ€. Abstract screening, full-text critique and open-ended factual questions are materially different tasks.</p>
+      <p>Published model benchmarks cannot be converted into a single error percentage for this application. Results vary with model variant, task, source length, reasoning settings, browsing/tool access and the definition used for “hallucination”. Abstract screening, full-text critique and open-ended factual questions are materially different tasks.</p>
       <ul>
-        <li><a href="https://openai.com/index/introducing-gpt-5-4/" rel="noopener noreferrer">OpenAI: Introducing GPT-5.4</a> â€” provider-reported relative factuality improvements on its own evaluation set; not a neonatal validation.</li>
-        <li><a href="https://openai.com/index/gpt-5-4-thinking-system-card/" rel="noopener noreferrer">OpenAI: GPT-5.4 Thinking System Card</a> â€” model evaluation and safety context; still not specific to this workflow.</li>
-        <li><a href="https://github.com/vectara/hallucination-leaderboard" rel="noopener noreferrer">Vectara Hallucination Leaderboard</a> â€” an external grounded-summarization benchmark. Its datasets and scoring differ from neonatal screening and should not be treated as this applicationâ€™s error rate.</li>
+        <li><a href="https://openai.com/index/introducing-gpt-5-4/" rel="noopener noreferrer">OpenAI: Introducing GPT-5.4</a> — provider-reported relative factuality improvements on its own evaluation set; not a neonatal validation.</li>
+        <li><a href="https://openai.com/index/gpt-5-4-thinking-system-card/" rel="noopener noreferrer">OpenAI: GPT-5.4 Thinking System Card</a> — model evaluation and safety context; still not specific to this workflow.</li>
+        <li><a href="https://github.com/vectara/hallucination-leaderboard" rel="noopener noreferrer">Vectara Hallucination Leaderboard</a> — an external grounded-summarization benchmark. Its datasets and scoring differ from neonatal screening and should not be treated as this application’s error rate.</li>
       </ul>
       <div class="callout"><strong>Practical interpretation:</strong> the output is closer to a rapid AI-assisted journal-club pre-screen than to an independently validated evidence synthesis. Verify clinically important claims in the source article.</div>
     </section>
