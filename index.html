@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Methods, selection rules, limitations and AI reliability information for the Neonatology Literature Update.">
+  <title>Neonatology Literature Update â€” Methods and limitations</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #edf4f8;
+      --text: #172033;
+      --muted: #536176;
+      --line: #d8e1eb;
+      --accent: #0c6574;
+      --accent-dark: #074a57;
+      --warning-bg: #fff7df;
+      --warning-border: #dfb84d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.62;
+    }
+    main { width: min(960px, calc(100% - 32px)); margin: 36px auto 64px; }
+    header, section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgb(31 51 73 / 8%);
+    }
+    header { padding: clamp(26px, 5vw, 52px); border-top: 5px solid var(--accent); }
+    section { margin-top: 18px; padding: clamp(22px, 4vw, 34px); }
+    h1 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.08; letter-spacing: -0.035em; }
+    h2 { margin: 0 0 14px; color: var(--accent-dark); font-size: 1.45rem; }
+    h3 { margin: 22px 0 8px; font-size: 1.08rem; }
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+    ul, ol { margin: 10px 0 0; padding-left: 1.35rem; }
+    li + li { margin-top: 8px; }
+    a { color: var(--accent); text-underline-offset: 0.16em; }
+    .eyebrow { margin: 0 0 10px; color: var(--accent); font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.78rem; }
+    .lede { max-width: 760px; color: var(--muted); font-size: 1.08rem; }
+    .meta { margin-top: 22px; color: var(--muted); font-size: 0.9rem; }
+    .callout { margin-top: 18px; padding: 16px 18px; background: var(--warning-bg); border: 1px solid var(--warning-border); border-radius: 12px; color: #4b3b12; }
+    .flow { display: grid; gap: 12px; margin-top: 16px; }
+    .flow article { padding: 16px 18px; background: var(--surface-soft); border-left: 4px solid var(--accent); border-radius: 8px; }
+    .flow strong { display: block; margin-bottom: 3px; }
+    .compact { color: var(--muted); font-size: 0.94rem; }
+    code { padding: 0.1em 0.35em; background: var(--surface-soft); border-radius: 5px; }
+    footer { padding: 26px 8px 0; color: var(--muted); text-align: center; font-size: 0.88rem; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1420;
+        --surface: #131f2d;
+        --surface-soft: #172a38;
+        --text: #e8eef6;
+        --muted: #b4c0cf;
+        --line: #2b3b4d;
+        --accent: #67c7d4;
+        --accent-dark: #8bd9e2;
+        --warning-bg: #332b17;
+        --warning-border: #806a2e;
+      }
+      .callout { color: #f3e5b8; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Neonatology Literature Update</p>
+      <h1>Methods, limitations and AI reliability</h1>
+      <p class="lede">A concise description of how articles are retrieved, screened, summarized and selected for attention. This page is intended to make the process auditable without exposing private application data.</p>
+      <p class="meta"><strong>Last updated:</strong> 5 August 2026 Â· <strong>Maintainer:</strong> Davide Aben, neonatology fellow</p>
+      <div class="callout"><strong>Clinical-use warning:</strong> this is an AI-assisted literature screener, not a guideline, systematic review or substitute for reading the source article and applying clinical judgment.</div>
+    </header>
+
+    <section id="scope">
+      <h2>Purpose and scope</h2>
+      <p>The screener aims to find clinically relevant recent literature for clinicians working in Dutch neonatal intensive care units (NICUs). It deliberately prioritizes precision and manageable review volume over exhaustive systematic-review sensitivity.</p>
+      <p>Articles may be missed because of search wording, PubMed indexing, publication timing, missing abstracts or AI screening errors. Inclusion means â€œworth attentionâ€, not â€œpractice changingâ€ or â€œrecommended for implementationâ€.</p>
+    </section>
+
+    <section id="retrieval">
+      <h2>Literature source and retrieval</h2>
+      <ul>
+        <li><strong>Database:</strong> PubMed, accessed through the National Center for Biotechnology Information (NCBI) E-utilities API. Embase, CINAHL, Scopus and the Cochrane Library are not searched separately.</li>
+        <li><strong>Window:</strong> the previous 90 days, using PubMedâ€™s record-creation date (<code>crdt</code>). The displayed publication date can therefore differ from the date on which a record first became retrievable.</li>
+        <li><strong>Query lanes:</strong> one high-precision neonatal/clinical-design query and one selective rescue query focused on a curated set of neonatal, paediatric and major general medical journals.</li>
+        <li><strong>Core restrictions:</strong> human, English-language literature. Case reports, editorials, letters, comments and protocol papers are excluded at query level where PubMed metadata permits this.</li>
+        <li><strong>Refresh:</strong> runs are started manually. Article metadata can be refreshed when the same PubMed record is encountered again.</li>
+      </ul>
+    </section>
+
+    <section id="screening">
+      <h2>Three-stage AI screening</h2>
+      <div class="flow">
+        <article><strong>Line 1 â€” metadata triage</strong>Uses title and bibliographic metadata to remove clearly irrelevant records while retaining plausible neonatal clinical research.</article>
+        <article><strong>Line 2 â€” abstract gate</strong>Uses title and abstract to decide whether the article is sufficiently relevant to neonatal clinical practice to enter the dashboard.</article>
+        <article><strong>Line 3 â€” structured enrichment</strong>For Line-2-positive records, extracts the study type, population, clinical takeaway, key results, topics, actionability, abstract-based evidence strength and an explanatory reason.</article>
+      </div>
+      <p class="compact">Dashboard inclusion requires a positive Line-2 decision and valid structured Line-3 output. Responses are schema-validated; incomplete or truncated mandatory prose is rejected and may be retried within configured call limits.</p>
+    </section>
+
+    <section id="classification">
+      <h2>How labels are assigned</h2>
+      <h3>Actionability</h3>
+      <p>An AI estimate of how directly the article could inform clinical attention or decision-making. It is not equivalent to guideline endorsement.</p>
+      <h3>Evidence strength (abstract)</h3>
+      <p>An AI estimate derived from title and abstract, considering design and the apparent robustness of the reported evidence. It is explicitly <strong>not</strong> a formal GRADE assessment.</p>
+      <h3>Journal class</h3>
+      <p>A deterministic A/B/â€“ mapping based on a curated journal list. It supports search rescue and ordering but does not measure the validity of an individual article.</p>
+      <h3>Highlight</h3>
+      <p>Assigned outside the AI prompt when actionability is HIGH and evidence strength is MODERATE or HIGH. Highlight is an attention filter, not a clinical recommendation.</p>
+    </section>
+
+    <section id="mailing">
+      <h2>Mailing selection</h2>
+      <p>A live mailing considers articles that first became dashboard-eligible after the previous successful live mailing. Preview and test mail do not move this cut-off.</p>
+      <p>The mailing contains up to five highly ranked relevant articles and up to five recent Highlight articles, with duplicate articles removed. Ranking combines actionability, abstract-based evidence strength, study type, Journal class and PubMed timing.</p>
+    </section>
+
+    <section id="fulltext">
+      <h2>Optional full-text analysis</h2>
+      <p>Full text is analysed only when the maintainer uploads a PDF. The application does not automatically obtain articles from publishers. The analysis separates factual summary, critical appraisal, applicability to a Dutch NICU and net clinical interpretation.</p>
+      <p>Cached full-text output is accepted only when model, prompt version, preprocessing version and the SHA-256 hash of the source PDF still match. Full-text commentary supplements but does not retroactively replace the abstract screening gate.</p>
+    </section>
+
+    <section id="abbreviations">
+      <h2>Abbreviations</h2>
+      <p>Reader-facing screening summaries expand an abbreviation at first use only when its meaning is explicitly defined in the source title/abstract or exists in a manually reviewed neonatal/statistical glossary. Unknown abbreviations are left unchanged rather than guessed. This display transformation does not alter stored AI or PubMed data and uses no additional AI call.</p>
+    </section>
+
+    <section id="reliability">
+      <h2>AI reliability and hallucinations</h2>
+      <p>There is currently <strong>no application-specific audited error or miss rate</strong> for this screener. Contract tests show that data flow, validation and selection rules work as designed; they do not prove clinical correctness. A clinician-reviewed gold-standard sample would be required to measure sensitivity, specificity, factual error and clinically important omission rates.</p>
+      <p>Published model benchmarks cannot be converted into a single error percentage for this application. Results vary with model variant, task, source length, reasoning settings, browsing/tool access and the definition used for â€œhallucinationâ€. Abstract screening, full-text critique and open-ended factual questions are materially different tasks.</p>
+      <ul>
+        <li><a href="https://openai.com/index/introducing-gpt-5-4/" rel="noopener noreferrer">OpenAI: Introducing GPT-5.4</a> â€” provider-reported relative factuality improvements on its own evaluation set; not a neonatal validation.</li>
+        <li><a href="https://openai.com/index/gpt-5-4-thinking-system-card/" rel="noopener noreferrer">OpenAI: GPT-5.4 Thinking System Card</a> â€” model evaluation and safety context; still not specific to this workflow.</li>
+        <li><a href="https://github.com/vectara/hallucination-leaderboard" rel="noopener noreferrer">Vectara Hallucination Leaderboard</a> â€” an external grounded-summarization benchmark. Its datasets and scoring differ from neonatal screening and should not be treated as this applicationâ€™s error rate.</li>
+      </ul>
+      <div class="callout"><strong>Practical interpretation:</strong> the output is closer to a rapid AI-assisted journal-club pre-screen than to an independently validated evidence synthesis. Verify clinically important claims in the source article.</div>
+    </section>
+
+    <section id="data">
+      <h2>Data handling and reproducibility</h2>
+      <ul>
+        <li>The application database, uploaded PDFs and mailing recipient list are stored locally.</li>
+        <li>Article metadata, abstracts and uploaded full-text excerpts are transmitted to the configured OpenAI API only when the corresponding AI step is run. Recipient addresses are not part of AI prompts.</li>
+        <li>Prompt version, model identity and source-content hashes are used in cache identity so changed inputs or prompts are not silently treated as current.</li>
+        <li>Source titles, abstracts, identifiers and uploaded PDFs are not translated or rewritten in storage.</li>
+      </ul>
+    </section>
+
+    <footer>This public page contains methodology only. It contains no article database, uploaded full text, email addresses, application secrets or private source code.</footer>
+  </main>
+</body>
+</html>
+
