@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Methods, selection rules, limitations and AI reliability information for the Neonatology Literature Update.">
-  <meta name="neonatology-methods-fingerprint" content="0ce65fcc648191d806f4480b839ca56615b694ebbccfd966f0dfaadf1213beca">
+  <meta name="neonatology-methods-fingerprint" content="0e38712abdae1f56b8cda713afa60854be72fba7f93c06265dfd3ac781ae6d88">
   <title>Neonatology Literature Update — Methods and limitations</title>
   <style>
     :root {
@@ -130,8 +130,9 @@
 
     <section id="fulltext">
       <h2>Optional full-text analysis</h2>
-      <p>Full text is analysed only when the maintainer uploads a PDF. The application does not automatically obtain articles from publishers. The analysis separates factual summary, critical appraisal, applicability to a Dutch NICU and net clinical interpretation.</p>
-      <p>Cached full-text output is accepted only when model, prompt version, preprocessing version and the SHA-256 hash of the source PDF still match. Full-text commentary supplements but does not retroactively replace the abstract screening gate.</p>
+      <p>Full text is analysed only when the maintainer uploads a PDF. The application does not automatically obtain articles from publishers. Section-aware extracted text is reviewed by GPT-5.6 Sol with maximum reasoning through a locally authenticated Codex CLI process using the maintainer's ChatGPT account, rather than the application's OpenAI API project.</p>
+      <p>The response must satisfy a strict JSON Schema and an additional clinical-output validator before it is saved. The analysis separates factual summary, critical appraisal, applicability to a Dutch NICU and net clinical interpretation. At most one automatic correction attempt follows a validation failure.</p>
+      <p>External Sol output is stored separately from earlier API-generated analyses. A current external result is preferred; existing valid API output remains available as fallback history. Cached full-text output is accepted only when model, reasoning, schema, prompt versions, preprocessing version and the SHA-256 hash of the source PDF still match. Full-text commentary supplements but does not retroactively replace the abstract screening gate.</p>
     </section>
 
     <section id="abbreviations">
@@ -155,7 +156,8 @@
       <h2>Data handling and reproducibility</h2>
       <ul>
         <li>The application database, uploaded PDFs and mailing recipient list are stored locally.</li>
-        <li>Article metadata, abstracts and uploaded full-text excerpts are transmitted to the configured OpenAI API only when the corresponding AI step is run. Recipient addresses are not part of AI prompts.</li>
+        <li>Article metadata and abstracts are transmitted to the configured OpenAI API only when the corresponding screening step is run. For an explicitly started full-text review, the section-aware PDF excerpt is sent through the locally authenticated Codex CLI using the maintainer's ChatGPT account. Recipient addresses are not part of AI prompts.</li>
+        <li>The external full-text child process runs read-only and ephemerally and does not inherit the application's OpenAI API credentials.</li>
         <li>Prompt version, model identity and source-content hashes are used in cache identity so changed inputs or prompts are not silently treated as current.</li>
         <li>Source titles, abstracts, identifiers and uploaded PDFs are not translated or rewritten in storage.</li>
       </ul>
