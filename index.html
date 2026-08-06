@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Methods, selection rules, limitations and AI reliability information for the Neonatology Literature Update.">
-  <meta name="neonatology-methods-fingerprint" content="0e38712abdae1f56b8cda713afa60854be72fba7f93c06265dfd3ac781ae6d88">
+  <meta name="neonatology-methods-fingerprint" content="c70a25ae733df9dd5903d0698e41daa83c274fa22a5e15f025575ff0fd13ee09">
   <title>Neonatology Literature Update — Methods and limitations</title>
   <style>
     :root {
@@ -106,7 +106,7 @@
         <article><strong>Line 2 — abstract gate</strong>Uses title and abstract to decide whether the article is sufficiently relevant to neonatal clinical practice to enter the dashboard.</article>
         <article><strong>Line 3 — structured enrichment</strong>For Line-2-positive records, extracts the study type, population, clinical takeaway, key results, topics, actionability, abstract-based evidence strength and an explanatory reason.</article>
       </div>
-      <p class="compact">Current screening configuration: GPT-5 mini for all three lines, with minimal reasoning for Line 1 and medium reasoning for Lines 2 and 3.</p>
+      <p class="compact">Current screening configuration: GPT-5 mini for all three lines, with medium reasoning for Line 1 and high reasoning for Lines 2 and 3.</p>
       <p class="compact">Dashboard inclusion requires a positive Line-2 decision and valid structured Line-3 output. Responses are schema-validated; incomplete or truncated mandatory prose is rejected and may be retried within configured call limits.</p>
     </section>
 
