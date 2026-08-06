@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Methods, selection rules, limitations and AI reliability information for the Neonatology Literature Update.">
-  <meta name="neonatology-methods-fingerprint" content="17eacda8f9483129fb0c0c93ab7490b5493d3815d5a097e9f7f620f2ce676404">
+  <meta name="neonatology-methods-fingerprint" content="0ce65fcc648191d806f4480b839ca56615b694ebbccfd966f0dfaadf1213beca">
   <title>Neonatology Literature Update — Methods and limitations</title>
   <style>
     :root {
@@ -78,7 +78,7 @@
       <p class="eyebrow">Neonatology Literature Update</p>
       <h1>Methods, limitations and AI reliability</h1>
       <p class="lede">A concise description of how articles are retrieved, screened, summarized and selected for attention. This page is intended to make the process auditable without exposing private application data.</p>
-      <p class="meta"><strong>Last updated:</strong> 5 August 2026 · <strong>Maintainer:</strong> Davide Aben, neonatology fellow</p>
+      <p class="meta"><strong>Last updated:</strong> 6 August 2026 · <strong>Maintainer:</strong> Davide Aben, neonatology fellow</p>
       <div class="callout"><strong>Clinical-use warning:</strong> this is an AI-assisted literature screener, not a guideline, systematic review or substitute for reading the source article and applying clinical judgment.</div>
     </header>
 
@@ -106,6 +106,7 @@
         <article><strong>Line 2 — abstract gate</strong>Uses title and abstract to decide whether the article is sufficiently relevant to neonatal clinical practice to enter the dashboard.</article>
         <article><strong>Line 3 — structured enrichment</strong>For Line-2-positive records, extracts the study type, population, clinical takeaway, key results, topics, actionability, abstract-based evidence strength and an explanatory reason.</article>
       </div>
+      <p class="compact">Current screening configuration: GPT-5 mini for all three lines, with minimal reasoning for Line 1 and medium reasoning for Lines 2 and 3.</p>
       <p class="compact">Dashboard inclusion requires a positive Line-2 decision and valid structured Line-3 output. Responses are schema-validated; incomplete or truncated mandatory prose is rejected and may be retried within configured call limits.</p>
     </section>
 
